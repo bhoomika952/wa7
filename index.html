@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+        .container {
+            width: 400px;
+            background: #e6f3ff; /* very light blue */
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+        h2 { text-align: center; }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label { font-weight: bold; }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"]{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .error {
+            font-size: 14px;
+            color: red;
+        }
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            background: #003d99; /* dark blue */
+            color: white;
+        }
+        .btn:hover {
+            background: #002966; /* darker blue */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Registration Form</h2>
+
+        <form id="regForm">
+
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="name">
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email">
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password">
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword">
+                <div class="error" id="confirmPasswordError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="text" id="mobile">
+                <div class="error" id="mobileError"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Gender</label><br>
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+                <div class="error" id="genderError"></div>
+            </div>
+
+            <div class="input-group">
+                <input type="checkbox" id="terms"> I accept Terms & Conditions
+                <div class="error" id="termsError"></div>
+            </div>
+
+            <button type="button" class="btn" onclick="validateForm()">Submit</button>
+
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let confirmPassword = document.getElementById("confirmPassword").value.trim();
+            let mobile = document.getElementById("mobile").value.trim();
+            let gender = document.querySelector("input[name='gender']:checked");
+            let terms = document.getElementById("terms").checked;
+
+            document.getElementById("nameError").innerHTML = "";
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+            document.getElementById("confirmPasswordError").innerHTML = "";
+            document.getElementById("mobileError").innerHTML = "";
+            document.getElementById("genderError").innerHTML = "";
+            document.getElementById("termsError").innerHTML = "";
+
+            let isValid = true;
+
+            if (name === "") {
+                document.getElementById("nameError").innerHTML = "Name is required";
+                isValid = false;
+            }
+
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (email === "" || !emailPattern.test(email)) {
+                document.getElementById("emailError").innerHTML = "Enter a valid email";
+                isValid = false;
+            }
+
+            if (password.length < 8) {
+                document.getElementById("passwordError").innerHTML = "Password must be at least 8 characters";
+                isValid = false;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById("confirmPasswordError").innerHTML = "Passwords do not match";
+                isValid = false;
+            }
+
+            let mobilePattern = /^[0-9]{10}$/;
+            if (!mobilePattern.test(mobile)) {
+                document.getElementById("mobileError").innerHTML = "Enter a valid 10-digit mobile number";
+                isValid = false;
+            }
+
+            if (!gender) {
+                document.getElementById("genderError").innerHTML = "Please select gender";
+                isValid = false;
+            }
+
+            if (!terms) {
+                document.getElementById("termsError").innerHTML = "You must accept Terms & Conditions";
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert("Form submitted successfully!");
+                document.getElementById("regForm").reset();
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
